@@ -104,7 +104,7 @@ function handleMessage(msg) {
       autoJoinAttempted = false;
       if (saved?.name) {
         doJoin(); // same token reuses the same player
-        showToast('A new quiz is starting — welcome back!', 'success');
+        showToast('A new quiz is starting, welcome back!', 'success');
       } else {
         showScreen('joinScreen');
       }
@@ -146,7 +146,7 @@ function renderLobby() {
   showScreen('lobbyScreen');
   const me = state.me;
   $('#lobbyAvatar').textContent = initial(me.name);
-  $('#lobbyWelcome').textContent = `${me.name} 👋`;
+  $('#lobbyWelcome').textContent = `Quiz lobby`;
   $('#lobbyCount').textContent = state.playerCount;
   $('#lobbyRounds').textContent = state.totalRounds;
   $('#lobbyRoll').textContent = me.rollNumber;
@@ -155,7 +155,7 @@ function renderLobby() {
       <span class="avatar sm">${escapeHTML(initial(me.name))}</span>
       <span>${escapeHTML(me.name)} <small>Roll ${escapeHTML(me.rollNumber)}</small></span>
     </span>
-    ${me.team ? `<span class="member-chip">🏷 ${escapeHTML(me.team)}</span>` : ''}`;
+    ${me.team ? `<span class="member-chip">${escapeHTML(me.team)}</span>` : ''}`;
 }
 
 function renderQuestion() {
@@ -194,7 +194,7 @@ function renderQuestion() {
       const chosen = selectedOption === i || (answered && answered.option === i);
       return `<button class="option ${chosen ? 'selected' : ''}" data-index="${i}" ${answered ? 'disabled' : ''}>
         <span class="letter">${'ABCD'[i]}</span><span>${escapeHTML(opt)}</span>
-        ${answered && answered.option === i ? '<span class="tick">✓</span>' : ''}
+        ${answered && answered.option === i ? `<span class="tick">${icon('check')}</span>` : ''}
       </button>`;
     }).join('');
     $$('.option', $('#qOptions')).forEach((btn) => {
@@ -261,8 +261,7 @@ function boxValue() {
 function renderRoundEnd() {
   showScreen('roundEndScreen');
   const last = state.round >= state.totalRounds;
-  $('#reRound').textContent = `Question ${state.round} of ${state.totalRounds} complete`;
-  $('#reTitle').textContent = last ? 'All questions answered' : 'Answer submitted';
+  $('#reTitle').textContent = `Question ${state.round} of ${state.totalRounds} complete`;
   $('#reMessage').innerHTML = last
     ? 'Please wait for the final results<span class="wait-dots"><i></i><i></i><i></i></span>'
     : 'Please wait for the next question to begin<span class="wait-dots"><i></i><i></i><i></i></span>';
@@ -278,7 +277,7 @@ function renderGameEnd() {
 
   $('#winnerName').textContent = top ? `${top.name} wins!` : 'Game over';
   $('#winnerSub').textContent = top
-    ? `👑 ${top.correct}/${top.total} correct — the most in the class!`
+    ? `${top.correct}/${top.total} correct, the most in the class!`
     : '';
 
   $('#finalPodium').innerHTML = podiumHTML(board, state.totalRounds);

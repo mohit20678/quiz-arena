@@ -25,7 +25,7 @@ function questionHTML(q) {
           <div class="admin-opt"><span class="letter">${'ABCD'[j]}</span><span>${escapeHTML(o)}</span></div>`).join('')}</div>
       </div>`).join('');
   } else {
-    html += '<div class="admin-opt"><span class="letter">✎</span><span>Written answer</span></div>';
+    html += '<div class="admin-opt"><span class="letter">' + icon('check') + '</span><span>Written answer</span></div>';
   }
   return html;
 }
@@ -55,7 +55,7 @@ function render() {
 
   $('#displayEvents').innerHTML = s.events && s.events.length ? s.events.map((e) => `
     <div class="readonly-q">
-      <div class="q-text-line"><span class="q-num">${e.kind === 'good' ? '✅' : '⚠️'}</span><span>${escapeHTML(e.text)}</span></div>
+      <div class="q-text-line"><span class="q-num">${icon(e.kind === 'good' ? 'check' : 'alert')}</span><span>${escapeHTML(e.text)}</span></div>
       <div class="tiny muted">${new Date(e.at).toLocaleTimeString()}</div>
     </div>`).join('') : '<div class="empty">Nothing yet.</div>';
 }

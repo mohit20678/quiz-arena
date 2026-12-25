@@ -63,7 +63,7 @@ function handleMessage(msg) {
       autoJoinAttempted = false;
       if (saved?.name) {
         doJoin(saved.name, saved.className, saved.email, myToken);
-        showToast('A new game is starting — welcome back!', 'success');
+        showToast('A new game is starting, welcome back!', 'success');
       } else {
         showScreen('joinScreen');
       }
@@ -103,7 +103,7 @@ function renderLobby() {
   const me = state.me;
   $('#lobbyAvatar').textContent = initial(me.name);
   $('#lobbyChipAvatar').textContent = initial(me.name);
-  $('#lobbyWelcome').textContent = `Welcome, ${me.name} 👋`;
+  $('#lobbyWelcome').textContent = `Quiz lobby`;
   $('#lobbyName').textContent = me.name;
   $('#lobbyClass').textContent = me.className || 'No class set';
   $('#lobbyCount').textContent = state.participantCount;
@@ -134,7 +134,7 @@ function renderQuestion() {
     const chosen = selectedOption === i || (answered && answered.option === i);
     return `<button class="option ${chosen ? 'selected' : ''}" data-index="${i}" ${answered ? 'disabled' : ''}>
       <span class="letter">${'ABCD'[i]}</span><span>${escapeHTML(opt)}</span>
-      ${answered && answered.option === i ? '<span class="tick">✓</span>' : ''}
+      ${answered && answered.option === i ? `<span class="tick">${icon('check')}</span>` : ''}
     </button>`;
   }).join('');
 
@@ -165,11 +165,11 @@ function renderRoundEnd() {
   const good = !!(answer && answer.correct);
   $('#reRound').textContent = `Round ${state.round} of ${state.totalRounds} complete`;
   $('#reBanner').className = `result-banner ${good ? 'good' : 'bad'}`;
-  $('#reIcon').textContent = good ? '🎉' : (answer ? '💡' : '⏰');
+  $('#reIcon').innerHTML = icon(good ? 'check' : (answer ? 'alert' : 'clock'));
   $('#reTitle').textContent = good ? 'Correct!' : (answer ? 'Not quite' : 'Time is up');
   $('#reSubtitle').textContent = good
     ? `You are on a ${me.streak}-answer streak!`
-    : 'No points this round — go again!';
+    : 'No points this round, go again!';
   $('#rePointsWrap').hidden = !good;
   if (good) $('#rePoints').textContent = `+${answer.points}`;
 
@@ -178,7 +178,7 @@ function renderRoundEnd() {
     const revealClass = i === q.correct ? 'correct-reveal' : (answer && answer.option === i ? 'wrong-reveal' : '');
     return `<div class="option ${revealClass}">
       <span class="letter">${'ABCD'[i]}</span><span>${escapeHTML(opt)}</span>
-      ${i === q.correct ? '<span class="tick">✓</span>' : ''}
+      ${i === q.correct ? `<span class="tick">${icon('check')}</span>` : ''}
     </div>`;
   }).join('');
 
@@ -194,7 +194,7 @@ function renderGameEnd() {
 
   $('#winnerName').textContent = top ? `${top.name} wins!` : 'Game over';
   $('#winnerSub').textContent = top
-    ? `👑 ${top.correct} correct answer${top.correct === 1 ? '' : 's'} — the most in the class!`
+    ? `${top.correct} correct answer${top.correct === 1 ? '' : 's'}, the most in the class!`
     : '';
 
   $('#finalPodium').innerHTML = podiumHTML(board);

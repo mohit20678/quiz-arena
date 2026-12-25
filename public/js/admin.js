@@ -42,7 +42,7 @@ async function login(email, password) {
     showToast(err.message, 'error');
   } finally {
     button.disabled = false;
-    button.textContent = 'Sign in →';
+    button.textContent = 'Sign in';
   }
 }
 
@@ -170,7 +170,7 @@ function editorHTML(q, i) {
   return `
     <div class="q-card editor-card" data-index="${i}">
       <div class="q-card-head">
-        <span class="q-num">EDITING QUESTION ${i + 1} · ${escapeHTML(typeLabel)}</span>
+        <span class="q-num">Editing question ${i + 1} · ${escapeHTML(typeLabel)}</span>
         <button class="btn btn-ghost btn-sm" data-act="close-editor">Done</button>
       </div>
       <div class="field">
@@ -236,7 +236,7 @@ function renderQuestions() {
       <div class="q-card-head">
         <span class="q-num">Q${i + 1} · ${escapeHTML(typeLabel)}</span>
         <span>
-          <button class="btn btn-ghost btn-sm" data-act="edit" data-index="${i}">✏ Edit</button>
+          <button class="btn btn-ghost btn-sm" data-act="edit" data-index="${i}">Edit</button>
           ${questionDraft.length > 1 ? `<button class="btn btn-danger btn-sm" data-act="delete" data-index="${i}">Delete</button>` : ''}
         </span>
       </div>
@@ -377,7 +377,7 @@ function renderPending(pending) {
   panel.hidden = false;
   panel.innerHTML = `
     <div class="pending-head">
-      <span class="pending-icon">⚠️</span>
+      <span class="pending-icon">${icon('alert')}</span>
       <div><strong>${pending.length} student${pending.length === 1 ? '' : 's'} waiting</strong>
       <div class="tiny muted">Select students, then allow or deny them back.</div></div>
     </div>
@@ -457,9 +457,9 @@ function renderLobbyPanel(state) {
             <span class="dot ${t.connected ? 'on' : ''}" title="${t.connected ? 'Online' : 'Offline'}"></span>
             <button class="btn btn-danger btn-sm remove-student" data-id="${t.id}" title="Remove this student">Remove</button>
           </div>`).join('')}</div>`
-          : '<div class="empty">No students yet — share the student link and wait for them to join.</div>'}
+          : '<div class="empty">No students yet, share the student link and wait for them to join.</div>'}
         <div style="margin-top:22px">
-          <button class="btn btn-primary btn-lg btn-block" id="adminStartRound">Start question 1 →</button>
+          <button class="btn btn-primary btn-lg btn-block" id="adminStartRound">Start question 1</button>
         </div>
       </div>
       <div class="card">
@@ -483,7 +483,7 @@ function plainOptionsHTML(question) {
       </div>`).join('');
   }
   if (question.type !== 'mcq') {
-    return `<div class="admin-opt"><span class="letter">✎</span><span>Written answer</span></div>`;
+    return `<div class="admin-opt"><span class="letter">${icon('check')}</span><span>Written answer</span></div>`;
   }
   return question.options.map((opt, i) => `
     <div class="admin-opt"><span class="letter">${'ABCD'[i]}</span><span>${escapeHTML(opt)}</span></div>`).join('');
@@ -496,9 +496,9 @@ function passageHTML(question) {
 function optionsHTML(question) {
   if (question.type !== 'mcq') {
     return `<div class="admin-opt right">
-        <span class="letter">✎</span><span>${question.type === 'paragraph' && question.method === 'mcq'
-          ? `${(question.subs || []).length} MCQs on the passage — answered together`
-          : 'Written answer — auto-checked with keywords'}</span>
+        <span class="letter">${icon('check')}</span><span>${question.type === 'paragraph' && question.method === 'mcq'
+          ? `${(question.subs || []).length} MCQs on the passage, answered together`
+          : 'Written answer, auto-checked with keywords'}</span>
         <span class="tag">${escapeHTML(question.type || 'written')}</span>
       </div>
       ${question.keywords && question.keywords.length
@@ -518,8 +518,8 @@ function renderQuestionPanel(state) {
     <div class="admin-split">
       <div class="card">
         <div class="q-head">
-          <span class="eyebrow">Question ${state.round} of ${state.totalRounds}</span>
-          <span class="timer-pill">⏱ <span id="adminSeconds">0</span>s</span>
+          <span class="phase-label">Question ${state.round} of ${state.totalRounds}</span>
+          <span class="timer-pill">${icon('clock')} <span id="adminSeconds">0</span>s</span>
         </div>
         <div class="timer-track"><div class="timer-bar" id="adminTimerBar" data-duration="${state.duration}"></div></div>
         <div class="admin-question">${escapeHTML(q.text || (q.subs?.[0]?.text || 'Passage questions'))}</div>
@@ -550,16 +550,16 @@ function renderQuestionPanel(state) {
 function renderRoundEndPanel(state) {
   const q = state.question;
   if (!q) return;
-  // Projected view: question only — no correct answer, keywords or leaderboard.
+  // Projected view: question only, no correct answer, keywords or leaderboard.
   $('#phaseBody').innerHTML = `
     <div class="card projected-card">
-      <div class="eyebrow">Question ${state.round} complete</div>
+      <div class="phase-label">Question ${state.round} complete</div>
       <div class="admin-question">${escapeHTML(q.text || (q.subs?.[0]?.text || 'Passage questions'))}</div>
       ${passageHTML(q)}
       <div class="admin-options">${plainOptionsHTML(q)}</div>
       <div class="admin-actions" style="justify-content:center;margin-top:28px">
         ${state.canUndo ? '<button class="btn btn-danger btn-sm" id="adminUndoRound">↩ Undo this round</button>' : ''}
-        <button class="btn btn-primary" id="adminNextRound">${state.round >= state.totalRounds ? 'Show final results →' : 'Next question →'}</button>
+        <button class="btn btn-primary" id="adminNextRound">${state.round >= state.totalRounds ? 'Show final results' : 'Next question'}</button>
       </div>
     </div>`;
   $('#adminNextRound').addEventListener('click', () => net.send({ type: 'next_round' }));
@@ -580,7 +580,7 @@ function renderGameEndPanel(state) {
   const knower = [...board].sort((a, b) => b.correct - a.correct)[0];
   $('#phaseBody').innerHTML = `
     <div class="winner-banner">
-      <span class="crown">👑</span>
+      <span class="crown">${icon('trophy')}</span>
       <h2>${escapeHTML(top?.name || 'Nobody')} wins!</h2>
       <p class="muted">${top ? `${top.score} points · ${top.correct}/${top.total} correct` : 'No students joined.'}</p>
     </div>
@@ -588,11 +588,11 @@ function renderGameEndPanel(state) {
       <div class="card">
         <div class="lb-head">
           <h3>Final leaderboard</h3>
-          ${knower ? `<span class="tiny muted">🧠 Most correct: ${escapeHTML(knower.name)} (${knower.correct}/${knower.total})</span>` : ''}
+          ${knower ? `<span class="tiny muted">Most correct: ${escapeHTML(knower.name)} (${knower.correct}/${knower.total})</span>` : ''}
         </div>
         ${leaderboardHTML(board, null, { total: state.totalRounds })}
         <div class="admin-actions" style="justify-content:flex-start">
-          <button class="btn btn-sm" id="exportCsv">⬇ Download results (CSV)</button>
+          <button class="btn btn-sm" id="exportCsv">Download results (CSV)</button>
         </div>
       </div>
       <div class="card">

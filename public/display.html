@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0d1a">
-  <title>Quiz Arena — Live display</title>
+  <title>Quiz Arena, Live display</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
+  <style>/* Hallmark · v2.0.0 · shape: app screen · redesign: restyle · theme: Astryx graphite · tone: utilitarian · anchor hue: 217 · surface: absolute · posture: restrained · nav: edge-aligned · footer: none · hero: none */
+  html,body{overflow-x:clip}*:focus-visible{outline:2px solid var(--focus);outline-offset:2px}</style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
@@ -23,8 +26,8 @@
     <div class="display-grid">
       <div class="card">
         <div class="q-head">
-          <span class="eyebrow" id="displayRound">Waiting for the quiz</span>
-          <span class="timer-pill" id="displayTimer" hidden>⏱ <span id="displaySeconds">0</span>s</span>
+          <span class="phase-label" id="displayRound">Waiting for the quiz</span>
+          <span class="timer-pill" id="displayTimer" hidden><span data-icon="clock"></span> <span id="displaySeconds">0</span>s</span>
         </div>
         <div id="displayQuestion" class="muted">The host will start the first question shortly.</div>
         <div class="timer-track" style="margin-top:18px"><div class="timer-bar" id="displayBar" style="width:0%"></div></div>

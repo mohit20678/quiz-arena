@@ -100,6 +100,33 @@ function watchSecondTabs(channelName, onConflict) {
 }
 
 /* ------------------------------------------------------------------
+   One line-icon set (18px, 1.5px stroke) for every page.
+   ------------------------------------------------------------------ */
+const ICON_PATHS = {
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a5 5 0 0 1 3 6"/>',
+  game: '<rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 12v4M5 14h4"/><circle cx="16" cy="12" r="1"/><circle cx="18" cy="15" r="1"/>',
+  alert: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  repeat: '<path d="M4 9a8 8 0 0 1 13-3l3 3"/><path d="M20 15a8 8 0 0 1-13 3l-3-3"/>',
+  check: '<path d="M5 13l4 4L19 7"/>',
+  star: '<path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/>',
+  trophy: '<path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 15v4M9 20h6"/>',
+  hourglass: '<path d="M6 3h12M6 21h12M7 3v4l5 5-5 5v4M17 3v4l-5 5 5 5v4"/>',
+};
+
+function icon(name, cls = 'icon') {
+  const path = ICON_PATHS[name] || ICON_PATHS.check;
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-icon]').forEach((el) => {
+    el.innerHTML = icon(el.dataset.icon);
+  });
+});
+
+/* ------------------------------------------------------------------
    Shared display helpers.
    ------------------------------------------------------------------ */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -110,7 +137,7 @@ const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
 }[c]));
 
 const initial = (name) => (String(name || '?').trim().charAt(0) || '?').toUpperCase();
-const rankIcon = (rank) => (rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`);
+const rankIcon = (rank) => `#${rank}`;
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function showScreen(id) {
@@ -192,14 +219,13 @@ function leaderboardHTML(board, highlightId, options = {}) {
 
 function podiumHTML(board, total = 0) {
   const top = (board || []).slice(0, 3);
-  const slots = [0, 1, 2].map((i) => top[i] || { name: '—', score: 0, correct: 0 });
+  const slots = [0, 1, 2].map((i) => top[i] || { name: 'Empty', score: 0, correct: 0 });
   // Visual order: 2nd, 1st (centre, taller), 3rd.
   return [1, 0, 2].map((idx) => {
     const p = slots[idx];
     const cls = ['first', 'second', 'third'][idx];
-    const medal = ['🥇', '🥈', '🥉'][idx];
     return `<div class="pod ${cls}">
-      <div class="medal">${medal}</div>
+      <div class="medal">#${idx + 1}</div>
       <div class="pname">${escapeHTML(p.name)}</div>
       <div class="pscore">${p.correct}/${total || p.total || 0}</div>
       <div class="pcorrect">${p.score} pts</div>
@@ -210,7 +236,7 @@ function podiumHTML(board, total = 0) {
 function launchConfetti(host, count = 70) {
   if (!host || prefersReducedMotion()) return;
   host.innerHTML = '';
-  const colors = ['#7c5cff', '#22d3ee', '#ffd166', '#ff6b9d', '#34d399'];
+  const colors = ['#2b7cf6', '#e5c06b', '#3ab58a', '#b4bac3', '#67b8d6'];
   for (let i = 0; i < count; i++) {
     const piece = document.createElement('i');
     piece.className = 'confetti-piece';

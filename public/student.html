@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0d1a">
-  <title>Quiz Arena — Student</title>
+  <title>Quiz Arena, Student</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
+  <style>/* Hallmark · v2.0.0 · shape: app screen · redesign: restyle · theme: Astryx graphite · tone: utilitarian · anchor hue: 217 · surface: absolute · posture: restrained · nav: edge-aligned · footer: none · hero: none */
+  html,body{overflow-x:clip}*:focus-visible{outline:2px solid var(--focus);outline-offset:2px}</style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
@@ -15,8 +18,8 @@
   <header class="topbar">
     <div class="brand"><span class="brand-mark">◈</span><span>Quiz<span class="brand-accent">Arena</span></span></div>
     <div class="topbar-right">
-      <span class="pill" id="roundPill" hidden>Round —</span>
-      <span class="pill score-pill" id="scorePill" hidden>★ <span id="topScore">0</span></span>
+      <span class="pill" id="roundPill" hidden>Round</span>
+      <span class="pill score-pill" id="scorePill" hidden><span data-icon="star"></span> <span id="topScore">0</span></span>
       <span class="pill" title="Connection status"><i class="net-dot" id="netDot"></i><span id="netLabel">Connecting…</span></span>
     </div>
   </header>
@@ -26,8 +29,7 @@
     <!-- ============ REGISTER GROUP ============ -->
     <section class="screen active" id="joinScreen">
       <div class="join-hero">
-        <div class="hero-icon">👥</div>
-        <div class="eyebrow" style="justify-content:center">Group check-in</div>
+        <div class="hero-icon" data-icon="users"></div>
         <h1 class="gradient-text">Join the quiz</h1>
         <p class="lead">Enter your details on your own device. Ten questions are waiting for you.</p>
       </div>
@@ -48,7 +50,7 @@
           <input class="input" id="studentTeam" maxlength="40" placeholder="e.g. 10-B or Team Red">
         </div>
 
-        <button class="btn btn-primary btn-lg btn-block" type="submit">Join quiz →</button>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Join quiz</button>
         <div class="join-foot">
           <span class="tiny muted">Details stay in this browser.</span>
           <a class="link-btn" href="/">← Back to home</a>
@@ -59,8 +61,7 @@
     <!-- ============ SECOND TAB ============ -->
     <section class="screen" id="secondTabScreen">
       <div class="card lobby-card">
-        <div class="hero-icon" style="margin-bottom:20px">🚫</div>
-        <div class="eyebrow" style="justify-content:center">Second tab detected</div>
+        <div class="hero-icon" style="margin-bottom:20px" data-icon="alert"></div>
         <h2>You opened this quiz in another tab</h2>
         <p class="lead center">This tab has been signed out. Please use only one tab or device for your quiz place.</p>
         <p class="tiny muted center">You still have one more chance. Close the other tab and reopen this page on this device.</p>
@@ -71,8 +72,7 @@
     <!-- ============ REJOIN ============ -->
     <section class="screen" id="rejoinScreen">
       <div class="card lobby-card">
-        <div class="hero-icon" style="margin-bottom:18px">🔁</div>
-        <div class="eyebrow" style="justify-content:center">Rejoin quiz</div>
+        <div class="hero-icon" style="margin-bottom:18px" data-icon="repeat"></div>
         <h2 id="rejoinTitle">Request to rejoin</h2>
         <p class="lead center" id="rejoinMessage">Your details are saved. Send a request and wait for the admin to allow you back.</p>
         <div class="member-chips" id="rejoinDetails"></div>
@@ -86,8 +86,7 @@
     <!-- ============ AWAY ============ -->
     <section class="screen" id="awayScreen">
       <div class="card lobby-card">
-        <div class="hero-icon" style="margin-bottom:20px">👋</div>
-        <div class="eyebrow" style="justify-content:center">Quiz tab left</div>
+        <div class="hero-icon" style="margin-bottom:20px" data-icon="hourglass"></div>
         <h2>You switched away from the quiz</h2>
         <p class="lead center">For fair play, this device has been signed out.</p>
         <p class="tiny muted center" id="awayHint">You have one more chance. Ask your teacher before returning.</p>
@@ -98,8 +97,7 @@
     <!-- ============ REMOVED ============ -->
     <section class="screen" id="removedScreen">
       <div class="card lobby-card">
-        <div class="hero-icon" style="margin-bottom:20px">🚫</div>
-        <div class="eyebrow" style="justify-content:center">Removed by admin</div>
+        <div class="hero-icon" style="margin-bottom:20px" data-icon="alert"></div>
         <h2>The admin removed you from this quiz</h2>
         <p class="lead center">If you think this was a mistake, please ask your teacher.</p>
         <button class="btn btn-ghost btn-sm" id="removedBack">Back to home</button>
@@ -109,14 +107,13 @@
     <!-- ============ POST-QUIZ REVIEW ============ -->
     <section class="screen" id="studentReviewScreen">
       <div class="card">
-        <div class="hero-icon" style="margin-bottom:16px">⭐</div>
-        <div class="eyebrow" style="justify-content:center">Quiz finished</div>
+        <div class="hero-icon" style="margin-bottom:16px" data-icon="star"></div>
         <h2 class="center">Tell us how it went</h2>
         <p class="tiny muted center">Your answers help us make the next quiz better.</p>
 
         <div class="review-grid">
           <div class="field">
-            <label>How did you like the website? <span class="hint">· 1–5</span></label>
+            <label>How did you like the website? <span class="hint">from 1 to 5</span></label>
             <div class="rating-row review-rating" data-key="website">
               <button type="button" data-rate="1">1</button><button type="button" data-rate="2">2</button>
               <button type="button" data-rate="3">3</button><button type="button" data-rate="4">4</button>
@@ -124,7 +121,7 @@
             </div>
           </div>
           <div class="field">
-            <label>How were the games? <span class="hint">· 1–5</span></label>
+            <label>How were the games? <span class="hint">from 1 to 5</span></label>
             <div class="rating-row review-rating" data-key="games">
               <button type="button" data-rate="1">1</button><button type="button" data-rate="2">2</button>
               <button type="button" data-rate="3">3</button><button type="button" data-rate="4">4</button>
@@ -132,7 +129,7 @@
             </div>
           </div>
           <div class="field">
-            <label>How were the questions? <span class="hint">· 1–5</span></label>
+            <label>How were the questions? <span class="hint">from 1 to 5</span></label>
             <div class="rating-row review-rating" data-key="questions">
               <button type="button" data-rate="1">1</button><button type="button" data-rate="2">2</button>
               <button type="button" data-rate="3">3</button><button type="button" data-rate="4">4</button>
@@ -164,8 +161,7 @@
     <!-- ============ FEEDBACK ============ -->
     <section class="screen" id="feedbackScreen">
       <div class="card lobby-card">
-        <div class="hero-icon" style="margin-bottom:20px">💬</div>
-        <div class="eyebrow" style="justify-content:center">Before you leave</div>
+        <div class="hero-icon" style="margin-bottom:20px" data-icon="users"></div>
         <h2>How did the website work for you?</h2>
         <p class="lead center">Your feedback helps us make the next quiz better.</p>
         <div class="rating-row" id="ratingRow" role="group" aria-label="Rating from 1 to 5">
@@ -187,8 +183,7 @@
     <!-- ============ BLOCKED ============ -->
     <section class="screen" id="blockedScreen">
       <div class="card lobby-card">
-        <div class="hero-icon" style="margin-bottom:20px">🔒</div>
-        <div class="eyebrow" style="justify-content:center">Place blocked</div>
+        <div class="hero-icon" style="margin-bottom:20px" data-icon="lock"></div>
         <h2>This place can no longer join</h2>
         <p class="lead center">You used both chances by opening the quiz in a second tab. Ask your teacher for help.</p>
         <button class="btn btn-ghost btn-sm" id="blockedBack">Back to home</button>
@@ -199,14 +194,13 @@
     <section class="screen" id="lobbyScreen">
       <div class="card lobby-card">
         <div class="avatar lg" id="lobbyAvatar">T</div>
-        <div class="eyebrow" style="justify-content:center">You're in!</div>
-        <h2 id="lobbyWelcome">Team registered 👋</h2>
+        <h2 id="lobbyWelcome">Quiz lobby</h2>
         <p>Waiting for the host to start round 1<span class="wait-dots"><i></i><i></i><i></i></span></p>
         <div id="lobbyMembers" class="member-chips"></div>
         <div class="stat-row">
           <div class="stat"><b class="count-big" id="lobbyCount">0</b><small>students joined</small></div>
-          <div class="stat"><b id="lobbyRounds">—</b><small>questions in this game</small></div>
-          <div class="stat"><b id="lobbyRoll">—</b><small>your roll number</small></div>
+          <div class="stat"><b id="lobbyRounds">0</b><small>questions in this game</small></div>
+          <div class="stat"><b id="lobbyRoll">0</b><small>your roll number</small></div>
         </div>
       </div>
     </section>
@@ -215,9 +209,9 @@
     <section class="screen" id="questionScreen">
       <div class="card">
         <div class="q-head">
-          <span class="eyebrow" id="qRound">Round 1 of 10</span>
+          <span class="phase-label" id="qRound">Round 1 of 10</span>
           <span class="pill" id="qType">Question</span>
-          <span class="timer-pill">⏱ <span id="qSeconds">30</span>s</span>
+          <span class="timer-pill"><span data-icon="clock"></span> <span id="qSeconds">30</span>s</span>
         </div>
         <div class="timer-track"><div class="timer-bar" id="qTimerBar" data-duration="30"></div></div>
         <div class="question-text" id="qText">Question goes here?</div>
@@ -233,7 +227,7 @@
         </div>
         <div class="submit-wrap">
           <button class="btn btn-primary btn-lg" id="submitAnswer" disabled>Submit answer</button>
-          <span class="locked-note" id="lockedNote" hidden>✓ Answer submitted — waiting for the next question<span class="wait-dots"><i></i><i></i><i></i></span></span>
+          <span class="locked-note" id="lockedNote" hidden>${icon('check')} Answer submitted, waiting for the next question<span class="wait-dots"><i></i><i></i><i></i></span></span>
         </div>
       </div>
     </section>
@@ -241,8 +235,7 @@
     <!-- ============ ROUND END ============ -->
     <section class="screen" id="roundEndScreen">
       <div class="card lobby-card">
-        <div class="hero-icon" style="margin-bottom:22px">⏳</div>
-        <div class="eyebrow" style="justify-content:center" id="reRound">Round 1 complete</div>
+        <div class="hero-icon" style="margin-bottom:22px" data-icon="hourglass"></div>
         <h2 id="reTitle">Answer submitted</h2>
         <p class="lead center" id="reMessage">
           Please wait for the next round to begin<span class="wait-dots"><i></i><i></i><i></i></span>
@@ -259,23 +252,22 @@
     <!-- ============ GAME END ============ -->
     <section class="screen" id="gameEndScreen">
       <div class="winner-banner">
-        <span class="crown">👑</span>
+        <span class="crown" data-icon="trophy"></span>
         <h2 id="winnerName">Winner</h2>
         <p class="muted" id="winnerSub">has the most correct answers!</p>
       </div>
       <div class="card">
         <div class="podium" id="finalPodium"></div>
-        <div class="card your-final" style="margin-bottom:22px">
-          <div class="eyebrow" style="justify-content:center">Your result</div>
+        <div class="your-final" style="margin-bottom:24px">
           <div class="big-score" id="myFinalScoreFrac">0/0</div>
-          <div class="muted">correct answers · rank <strong id="myFinalRank">#1</strong> · <span id="myFinalPoints">0 pts</span></div>
+          <div class="muted">correct answers, rank <strong id="myFinalRank">#1</strong>, <span id="myFinalPoints">0 pts</span></div>
           <div class="stat-row">
             <div class="stat"><b id="myFinalAccuracy">0%</b><small>accuracy</small></div>
-            <div class="stat"><b id="myFinalStreak">0</b><small>best streak 🔥</small></div>
-            <div class="stat"><b id="myFinalRoll">—</b><small>roll number</small></div>
+            <div class="stat"><b id="myFinalStreak">0</b><small>best streak</small></div>
+            <div class="stat"><b id="myFinalRoll">0</b><small>roll number</small></div>
           </div>
         </div>
-        <div class="lb-head"><h3>Final leaderboard</h3><span class="tiny muted">Correct / total · then points</span></div>
+        <div class="lb-head"><h3>Final leaderboard</h3><span class="tiny muted">Correct / total, then points</span></div>
         <div id="finalLeaderboard"></div>
         <div class="center" style="margin-top:24px">
           <button class="btn btn-ghost btn-sm" id="leaveBtn">Leave quiz</button>
